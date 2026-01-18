@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICM 3D Viewer</title>
+    <link rel="stylesheet" href="./style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Login Overlay -->
+        <div id="login-overlay" class="overlay active">
+            <div class="login-card">
+                <img src="/logo.png" alt="Logo" class="logo-img" />
+                <h1>Welcome</h1>
+                <p>Please enter your access code.</p>
+                <input type="password" id="access-code" placeholder="Enter Access Code" />
+                <button id="login-btn">Enter</button>
+                <div id="login-error" class="hidden">Invalid Code</div>
+                <button id="guest-btn" class="secondary-btn">Continue as Guest</button>
+            </div>
+        </div>
+
+        <!-- Home View (Project List) -->
+        <div id="home-view" class="view hidden">
+            <header class="top-bar">
+                <div class="logo-area">
+                    <img src="/logo.png" alt="Logo" class="nav-logo" />
+                </div>
+                <div class="user-info">
+                    <span id="user-role-display">Guest</span>
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </header>
+            <div class="container">
+                <div class="header-actions">
+                    <h2>Projects</h2>
+                    <div id="admin-controls" class="hidden" style="display:flex; gap:10px; align-items:center;">
+                        <button id="add-project-btn" class="primary-btn">Input Model +</button>
+                        <input type="file" id="model-upload" accept=".obj" class="hidden" />
+                        <input type="file" id="mtl-upload" accept=".mtl" class="hidden" />
+                        <input type="file" id="thumbnail-upload" accept="image/*" class="hidden" />
+                    </div>
+                </div>
+                <div id="project-grid" class="grid">
+                    <!-- Projects injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Viewer View (3D) -->
+        <div id="viewer-view" class="view hidden">
+            <div id="canvas-container"></div>
+
+            <!-- UI Overlays -->
+            <div class="viewer-ui">
+                <button id="back-home-btn" class="icon-btn" title="Back">&lt;</button>
+                <div class="model-info">
+                    <h2 id="model-name">Model Name</h2>
+                    <button id="edit-name-btn" class="icon-btn hidden" title="Edit Name">✎</button>
+                    <label id="visibility-toggle-container" class="hidden"
+                        style="margin-left: 10px; font-size: 0.8rem; display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                        <input type="checkbox" id="public-checkbox"> Public
+                    </label>
+                </div>
+
+                <button id="summary-btn" class="control-btn" title="Summary"
+                    style="position:absolute; top:2rem; right:2rem; font-size:1.5rem; padding:15px 30px; border-radius:40px; z-index:10;">
+                    Summary
+                </button>
+
+                <div class="viewer-controls">
+                    <button id="add-pin-btn" class="control-btn hidden">
+                        <span class="icon">📍</span> Add Pin
+                    </button>
+                </div>
+
+                <!-- Pin Details Panel -->
+                <div id="pin-panel" class="panel hidden">
+                    <div class="panel-header">
+                        <h3>Pin #<span id="pin-number">1</span></h3>
+                        <button id="close-panel-btn" class="close-panel-btn">×</button>
+                    </div>
+                    <div class="panel-content">
+                        <div id="pin-view-mode">
+                            <h4 id="pin-title-display">Title</h4>
+                            <div class="pin-content">
+                                <p id="pin-desc-display">Description here...</p>
+                                <a id="pin-link-display" href="#" target="_blank" class="secondary-btn hidden"
+                                    style="text-align:center; display:block; margin-top:10px;">🔗 Revised submission</a>
+                                <img id="pin-img-display" class="hidden" src="" alt="Pin Image" />
+                            </div>
+                            <button id="edit-pin-btn" class="secondary-btn">Edit Pin</button>
+                        </div>
+
+                        <div id="pin-edit-mode" class="hidden">
+                            <input type="text" id="pin-title-input" placeholder="Pin Title" />
+                            <textarea id="pin-desc-input" placeholder="Description"></textarea>
+                            <input type="text" id="pin-link-input" placeholder="Paste Link (Excel/Sheet URL)" />
+
+                            <label style="display:block; margin:10px 0; font-weight:600;">Status:</label>
+                            <div style="display:flex; gap:10px; margin-bottom:10px;">
+                                <label
+                                    style="display:flex; align-items:center; gap:5px; padding:5px; border:1px solid #ddd; border-radius:5px; cursor:pointer;"
+                                    onclick="document.getElementById('status-red').checked=true">
+                                    <input type="radio" name="pin-status" id="status-red" value="red" checked> 🔴
+                                    Pending
+                                </label>
+                                <label
+                                    style="display:flex; align-items:center; gap:5px; padding:5px; border:1px solid #ddd; border-radius:5px; cursor:pointer;"
+                                    onclick="document.getElementById('status-green').checked=true">
+                                    <input type="radio" name="pin-status" id="status-green" value="green"> 🟢 Completed
+                                </label>
+                            </div>
+
+                            <label class="file-upload-btn">
+                                Upload Image
+                                <input type="file" id="pin-img-input" accept="image/*" />
+                            </label>
+                        </div>
+                        <div class="panel-actions">
+                            <button id="save-pin-btn" class="primary-btn">Save</button>
+                            <button id="delete-pin-btn" class="danger-btn">Delete</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Panel -->
+                <div id="summary-panel" class="panel hidden">
+                    <div class="panel-header">
+                        <h3>Summary List</h3>
+                        <button id="close-summary-panel-btn" class="close-panel-btn"
+                            style="background:none; border:none; font-size:1.5rem;">×</button>
+                    </div>
+                    <div class="panel-content">
+                        <a id="summary-excel-link" href="#" target="_blank" class="primary-btn hidden"
+                            style="text-align:center; display:block; margin-bottom:20px;">
+                            🔗 Summary
+                        </a>
+                        <button id="edit-summary-link-btn" class="secondary-btn hidden" style="margin-bottom:10px;">Edit
+                            Link</button>
+                        <div id="summary-pin-list" style="display:flex; flex-direction:column; gap:15px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>

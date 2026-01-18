@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICM 3D Viewer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-BmDSMyK4.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B2_VxB3o.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Login Overlay -->
+        <div id="login-overlay" class="overlay active">
+            <div class="login-card">
+                <div class="logo-placeholder">ICM</div>
+                <h1>Welcome</h1>
+                <p>Please enter your access code.</p>
+                <input type="password" id="access-code" placeholder="Enter Access Code" />
+                <button id="login-btn">Enter</button>
+                <div id="login-error" class="hidden">Invalid Code</div>
+                <button id="guest-btn" class="secondary-btn">Continue as Guest</button>
+            </div>
+        </div>
+
+        <!-- Home View (Project List) -->
+        <div id="home-view" class="view hidden">
+            <header class="top-bar">
+                <div class="logo">ICM 3D</div>
+                <div class="user-info">
+                    <span id="user-role-display">Guest</span>
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </header>
+            <div class="container">
+                <div class="header-actions">
+                    <h2>Projects</h2>
+                    <button id="add-project-btn" class="primary-btn hidden">Input Model +</button>
+                    <input type="file" id="model-upload" accept=".obj" class="hidden" />
+                </div>
+                <div id="project-grid" class="grid">
+                    <!-- Projects injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Viewer View (3D) -->
+        <div id="viewer-view" class="view hidden">
+            <div id="canvas-container"></div>
+
+            <!-- UI Overlays -->
+            <div class="viewer-ui">
+                <button id="back-home-btn" class="icon-btn" title="Back">&lt;</button>
+                <div class="model-info">
+                    <h2 id="model-name">Model Name</h2>
+                    <button id="edit-name-btn" class="icon-btn hidden" title="Edit Name">✎</button>
+                    <label id="visibility-toggle-container" class="hidden"
+                        style="margin-left: 10px; font-size: 0.8rem; display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                        <input type="checkbox" id="public-checkbox"> Public
+                    </label>
+                </div>
+
+                <div class="viewer-controls">
+                    <button id="add-pin-btn" class="control-btn hidden">
+                        <span class="icon">📍</span> Add Pin
+                    </button>
+                    <button id="summary-btn" class="control-btn square-icon" title="Summary">
+                        ≣
+                    </button>
+                </div>
+
+                <!-- Pin Details Panel -->
+                <div id="pin-panel" class="panel hidden">
+                    <div class="panel-header">
+                        <h3>Pin #<span id="pin-number">1</span></h3>
+                        <button id="close-panel-btn">×</button>
+                    </div>
+                    <div class="panel-content">
+                        <div id="pin-view-mode">
+                            <h4 id="pin-title-display">Title</h4>
+                            <p id="pin-desc-display">Description</p>
+                            <img id="pin-img-display" class="hidden" src="" />
+                            <button id="edit-pin-btn" class="hidden">Edit</button>
+                        </div>
+
+                        <div id="pin-edit-mode" class="hidden">
+                            <input type="text" id="pin-title-input" placeholder="Title" />
+                            <textarea id="pin-desc-input" placeholder="Description"></textarea>
+                            <div class="image-upload">
+                                <label for="pin-img-input">Add Image</label>
+                                <input type="file" id="pin-img-input" accept="image/*" />
+                            </div>
+                            <div class="panel-actions">
+                                <button id="save-pin-btn" class="primary-btn">Save</button>
+                                <button id="delete-pin-btn" class="danger-btn">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
